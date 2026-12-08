@@ -69,7 +69,22 @@ export const PROFILE = {
   resumeUrl: 'https://drive.google.com/file/d/1pFW-1t8Q8CewgJS91vH25Xb3pLMq0x-j/view?usp=sharing',
   githubUrl: 'https://github.com/Ashwani-Kumar-2508',
   linkedinUrl: 'https://www.linkedin.com/in/ashwanikumar2104/',
-  xUrl: 'https://x.com/Ashwani_2104'
+  xUrl: 'https://x.com/Ashwani_2104',
+  leetcodeUrl: 'https://leetcode.com/u/Ashwanikumar2104/'
+} as const;
+
+export const LEETCODE_PROFILE = {
+  handle: 'Ashwanikumar2104',
+  url: 'https://leetcode.com/u/Ashwanikumar2104/',
+  totalSolved: 442,
+  easySolved: 158,
+  mediumSolved: 215,
+  hardSolved: 69,
+  activeDays: 238,
+  maxStreak: 84,
+  ranking: '#281,453',
+  primaryLanguage: 'Java (389) · SQL (50)',
+  highlightBadge: '200 Days Badge 2026'
 } as const;
 
 export const KINETIC_TOPICS = [
@@ -341,7 +356,7 @@ export const GUIDE_STOPS: GuideStop[] = [
     id: 'about',
     targetSelector: '#about',
     label: 'About Me & LPU',
-    callout: 'B.Tech CSE at LPU, 35+ hours Next.js/Angular training at CSE Pathshala, and ByteBash finalist out of 500+ participants.'
+    callout: 'B.Tech CSE at LPU, 442 LeetCode problems solved (Java & SQL), 35+ hours Next.js/Angular training, and ByteBash finalist.'
   },
   {
     id: 'expertise',

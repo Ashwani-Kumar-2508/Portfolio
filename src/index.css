@@ -1005,6 +1005,74 @@ img {
   color: var(--text-secondary);
 }
 
+.leetcode-card {
+  border-color: var(--border-control);
+  background: linear-gradient(145deg, rgba(165, 49, 23, 0.14) 0%, var(--bg-canvas) 68%);
+  gap: 10px;
+}
+
+.leetcode-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.leetcode-stat-pill {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  padding: 8px 12px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.leetcode-stat-label {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.leetcode-stat-pill--easy .leetcode-stat-label {
+  color: var(--status-success);
+}
+
+.leetcode-stat-pill--medium .leetcode-stat-label {
+  color: #FBBF24;
+}
+
+.leetcode-stat-pill--hard .leetcode-stat-label {
+  color: var(--accent-coral);
+}
+
+.leetcode-stat-val {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.leetcode-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 2px;
+}
+
+.leetcode-link {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.leetcode-link:hover {
+  text-decoration: underline;
+}
+
 /* Signature ifolio Tilt & Crimson-Fill Hover Credential Rows */
 .cert-list {
   display: flex;

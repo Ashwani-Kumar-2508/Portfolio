@@ -27,6 +27,10 @@ export default function Footer() {
             <span>X</span>
             <span className="corner-tri" aria-hidden="true" />
           </a>
+          <a className="footer-platform-link" href={PROFILE.leetcodeUrl} target="_blank" rel="noopener noreferrer">
+            <span>LeetCode</span>
+            <span className="corner-tri" aria-hidden="true" />
+          </a>
           <button className="btn btn-ghost btn-sm" type="button" onClick={scrollToTop}>
             Back to Top
           </button>

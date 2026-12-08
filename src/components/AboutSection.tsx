@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { FAV_TOOLS, PROFILE, TIMELINE } from '../data/portfolioData';
+import { FAV_TOOLS, LEETCODE_PROFILE, PROFILE, TIMELINE } from '../data/portfolioData';
 
 export default function AboutSection() {
   return (
@@ -63,6 +63,14 @@ export default function AboutSection() {
               >
                 GitHub Profile
               </a>
+              <a
+                className="btn btn-outline btn-sm"
+                href={PROFILE.leetcodeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LeetCode Profile
+              </a>
             </div>
           </motion.div>
 
@@ -73,6 +81,43 @@ export default function AboutSection() {
             viewport={{ once: true, amount: 'some' }}
             transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
           >
+            <div className="resume-block leetcode-card">
+              <div className="resume-block-top">
+                <h3>LeetCode · @{LEETCODE_PROFILE.handle}</h3>
+                <span className="mono-label">{LEETCODE_PROFILE.totalSolved} Solved</span>
+              </div>
+              <div className="resume-sub">
+                {LEETCODE_PROFILE.highlightBadge} · {LEETCODE_PROFILE.primaryLanguage}
+              </div>
+              <p className="resume-desc">
+                Consistent daily algorithmic practice across data structures, dynamic programming, graphs, and SQL ({LEETCODE_PROFILE.activeDays} active days · {LEETCODE_PROFILE.maxStreak}-day max streak · Global Rank {LEETCODE_PROFILE.ranking}).
+              </p>
+              <div className="leetcode-stats-row" aria-label="LeetCode solved breakdown">
+                <div className="leetcode-stat-pill leetcode-stat-pill--easy">
+                  <span className="leetcode-stat-label">Easy</span>
+                  <span className="leetcode-stat-val">{LEETCODE_PROFILE.easySolved}</span>
+                </div>
+                <div className="leetcode-stat-pill leetcode-stat-pill--medium">
+                  <span className="leetcode-stat-label">Medium</span>
+                  <span className="leetcode-stat-val">{LEETCODE_PROFILE.mediumSolved}</span>
+                </div>
+                <div className="leetcode-stat-pill leetcode-stat-pill--hard">
+                  <span className="leetcode-stat-label">Hard</span>
+                  <span className="leetcode-stat-val">{LEETCODE_PROFILE.hardSolved}</span>
+                </div>
+              </div>
+              <div className="leetcode-card-footer">
+                <a
+                  className="cert-action leetcode-link"
+                  href={LEETCODE_PROFILE.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View LeetCode Profile &rarr;
+                </a>
+              </div>
+            </div>
+
             {TIMELINE.map((item) => (
               <div className="resume-block" key={item.title}>
                 <div className="resume-block-top">
