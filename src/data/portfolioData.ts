@@ -1,0 +1,399 @@
+export type ProjectCategory = 'fullstack' | 'systems' | 'web';
+
+export interface ProjectItem {
+  id: string;
+  index: string;
+  label: string;
+  date: string;
+  role: string;
+  title: string;
+  description: string;
+  challenge: string;
+  solution: string[];
+  tags: string[];
+  categories: ProjectCategory[];
+  githubUrl: string;
+  liveUrl?: string;
+}
+
+export interface ArchitectureNode {
+  id: 'client' | 'gateway' | 'worker' | 'storage';
+  step: string;
+  title: string;
+  protocol: string;
+  detailTitle: string;
+  detailCopy: string;
+}
+
+export interface TimelineEntry {
+  date: string;
+  title: string;
+  subtitle: string;
+  description: string;
+}
+
+export interface ExpertiseCard {
+  id: string;
+  number: string;
+  title: string;
+  summary: string;
+  tools: string[];
+  staggered?: boolean;
+}
+
+export interface CertificationItem {
+  title: string;
+  issuer: string;
+  date: string;
+  focus: string;
+  url: string;
+}
+
+export interface GuideStop {
+  id: string;
+  targetSelector: string;
+  projectId?: string;
+  label: string;
+  callout: string;
+}
+
+export const PROFILE = {
+  name: 'Ashwani Kumar',
+  brand: 'ak.folio',
+  role: 'Full-Stack & Android Developer',
+  email: 'ashwanikumar821098@gmail.com',
+  phone: '+91 8210985850',
+  phoneHref: 'tel:+918210985850',
+  location: 'Jalandhar, India',
+  timezone: 'UTC/GMT +5:30',
+  resumeUrl: 'https://drive.google.com/file/d/1pFW-1t8Q8CewgJS91vH25Xb3pLMq0x-j/view?usp=sharing',
+  githubUrl: 'https://github.com/Ashwani-Kumar-2508',
+  linkedinUrl: 'https://www.linkedin.com/in/ashwanikumar2104/',
+  xUrl: 'https://x.com/Ashwani_2104'
+} as const;
+
+export const KINETIC_TOPICS = [
+  'TypeScript',
+  'React & Next.js',
+  'Node.js & Express',
+  'Yjs CRDT & Socket.IO',
+  'Docker Execution Workers',
+  'PostgreSQL & MongoDB',
+  'Kotlin & Jetpack Compose',
+  'FastAPI WebSockets'
+];
+
+export const EXPERTISE_CARDS: ExpertiseCard[] = [
+  {
+    id: 'fullstack-web',
+    number: '01',
+    title: 'Full-Stack Web Systems',
+    summary: 'End-to-end TypeScript and JavaScript applications with SSR/SSG routing, REST APIs, authentication, and payment flows.',
+    tools: ['React.js', 'Next.js', 'TypeScript', 'Node.js', 'Express.js']
+  },
+  {
+    id: 'realtime-crdt',
+    number: '02',
+    title: 'Real-Time & CRDT Architecture',
+    summary: 'Conflict-free collaborative state synchronization, WebSocket telemetry streams, and peer media signaling.',
+    tools: ['Yjs (CRDT)', 'Socket.IO', 'WebRTC', 'FastAPI WebSockets'],
+    staggered: true
+  },
+  {
+    id: 'backend-infra',
+    number: '03',
+    title: 'Sandboxed Execution & Data',
+    summary: 'Isolated multi-language Docker execution workers, relational and document modeling, and role-based access control.',
+    tools: ['Docker', 'PostgreSQL', 'MongoDB', 'JWT & RBAC', 'Linux']
+  },
+  {
+    id: 'android-kotlin',
+    number: '04',
+    title: 'Native Android Development',
+    summary: 'Modern declarative Android interfaces and local persistence built with Kotlin, Material 3, and Jetpack Compose.',
+    tools: ['Kotlin', 'Jetpack Compose', 'Java', 'Android Studio'],
+    staggered: true
+  }
+];
+
+export const CODEARENA_PROJECT: ProjectItem = {
+  id: 'codearena',
+  index: '01 / Flagship System',
+  label: 'Full-Stack & Real-Time',
+  date: 'Oct 2026',
+  role: 'Full-Stack & Systems Engineer',
+  title: 'CodeArena',
+  description:
+    'Real-time collaborative technical interview platform supporting simultaneous conflict-free code editing, Docker-isolated multi-language code execution, three-role RBAC, and event-driven interview replay.',
+  challenge:
+    'Technical interviews require multiple participants to edit shared files concurrently without overwrites while safely executing untrusted candidate code against hidden test cases.',
+  solution: [
+    'Paired Monaco Editor with Yjs (CRDT) over Socket.IO for conflict-free collaborative edits, synchronized cursors, and live presence.',
+    'Engineered an isolated Docker execution worker enforcing CPU/memory constraints and automated hidden test-case grading.',
+    'Implemented 3-role RBAC, JWT authentication, synchronized timers, evaluation scorecards, and event-driven interview replay.'
+  ],
+  tags: ['Node.js', 'Express.js', 'PostgreSQL', 'Yjs (CRDT)', 'Socket.IO', 'WebRTC', 'Docker', 'Monaco'],
+  categories: ['fullstack', 'systems'],
+  githubUrl: 'https://github.com/Ashwani-Kumar-2508/CodeArena'
+};
+
+export const CODEARENA_NODES: ArchitectureNode[] = [
+  {
+    id: 'client',
+    step: '1. Collaborative Client',
+    title: 'Monaco + Yjs CRDT',
+    protocol: 'Conflict-Free Editing',
+    detailTitle: 'Client Layer: Monaco + Yjs CRDT',
+    detailCopy:
+      'Maintains conflict-free document state, remote cursor positions, and live candidate/interviewer presence without lock contention.'
+  },
+  {
+    id: 'gateway',
+    step: '2. Realtime Gateway',
+    title: 'Socket.IO + WebRTC',
+    protocol: 'Event & Media Sync',
+    detailTitle: 'Realtime Gateway: Socket.IO + WebRTC',
+    detailCopy:
+      'Broadcasts CRDT document deltas, synchronizes countdown timers across participants, and coordinates peer media signaling.'
+  },
+  {
+    id: 'worker',
+    step: '3. Execution Worker',
+    title: 'Docker Sandbox',
+    protocol: 'Isolated Grading',
+    detailTitle: 'Execution Worker: Docker Sandbox',
+    detailCopy:
+      'Runs candidate submissions across multiple languages inside isolated containers with resource limits and hidden test-case verification.'
+  },
+  {
+    id: 'storage',
+    step: '4. Persistence & Auth',
+    title: 'PostgreSQL + RBAC',
+    protocol: 'JWT & Replay Logs',
+    detailTitle: 'Persistence & Auth: PostgreSQL + 3-Role RBAC',
+    detailCopy:
+      'Stores JWT-authenticated session permissions, structured evaluation scorecards, and event-driven interview replay logs.'
+  }
+];
+
+export const OTHER_PROJECTS: ProjectItem[] = [
+  {
+    id: 'local-market',
+    index: '02 / Full-Stack Commerce',
+    label: 'Full-Stack',
+    date: '2025 to 2026',
+    role: 'Full-Stack Developer',
+    title: 'Local Shop Marketplace',
+    description:
+      'Full-stack marketplace connecting local merchants with nearby buyers through location-based shop discovery, inventory/cart REST APIs, Firebase Auth, RBAC, Cloudinary uploads, and Stripe checkout.',
+    challenge:
+      'Local shopkeepers need a single storefront to manage inventory and accept secure online payments while nearby customers discover products by location.',
+    solution: [
+      'Built REST APIs for inventory management, cart state, wishlist, and order tracking with Node.js, Express.js, and MongoDB.',
+      'Integrated Firebase authentication, role-based merchant/buyer permissions, and multi-image Cloudinary uploads.',
+      'Added Stripe checkout integration and deployed the live React + Vite frontend on Vercel.'
+    ],
+    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Stripe'],
+    categories: ['fullstack'],
+    githubUrl: 'https://github.com/Ashwani-Kumar-2508/local-Market',
+    liveUrl: 'https://localshopfront.vercel.app/'
+  },
+  {
+    id: 'opspulse',
+    index: '03 / Telemetry',
+    label: 'Systems & Real-Time',
+    date: 'Feb 2026',
+    role: 'Backend & UI Developer',
+    title: 'RealTime Process Monitor (OpsPulse)',
+    description:
+      'Live system telemetry dashboard streaming active processes, CPU load, and memory usage over FastAPI WebSockets to a multi-view frontend monitor.',
+    challenge:
+      'Standard polling creates lag and unnecessary network overhead when inspecting rapidly changing OS process metrics.',
+    solution: [
+      'Implemented a Python FastAPI WebSocket server streaming live CPU, memory, and process metrics.',
+      'Designed a multi-page frontend dashboard updating active resource views cleanly in real time.'
+    ],
+    tags: ['Python', 'FastAPI', 'WebSockets', 'JavaScript'],
+    categories: ['systems'],
+    githubUrl: 'https://github.com/Ashwani-Kumar-2508/RealTime-Process-Monitor'
+  },
+  {
+    id: 'flowguard',
+    index: '04 / Monitoring',
+    label: 'Full-Stack',
+    date: 'Dec 2025',
+    role: 'Full-Stack Developer',
+    title: 'FlowGuard',
+    description:
+      'Water management and flow metering system with automated stream changeover tracking built on React, Node.js, and MongoDB.',
+    challenge:
+      'Monitoring multi-stream flow telemetry and recording automatic changeover states reliably across backend and UI.',
+    solution: [
+      'Built Express + MongoDB backend endpoints to store and expose flow state transitions.',
+      'Implemented React + Tailwind monitoring views for live stream status and changeover inspection.'
+    ],
+    tags: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS'],
+    categories: ['fullstack'],
+    githubUrl: 'https://github.com/Ashwani-Kumar-2508/FlowGuard'
+  },
+  {
+    id: 'unigather',
+    index: '05 / Campus Web App',
+    label: 'Web',
+    date: '2025',
+    role: 'Web Developer',
+    title: 'UniGather',
+    description:
+      'Localized campus event calendar built for university student discovery using PHP, MySQL PDO, Tailwind CSS, and JavaScript.',
+    challenge:
+      'University announcements are fragmented across chats, making campus events easy for students to miss.',
+    solution: [
+      'Built structured event listings and parameterized database queries with PHP and MySQL PDO.',
+      'Styled a responsive event calendar interface using Tailwind CSS and interactive JavaScript filters.'
+    ],
+    tags: ['PHP', 'MySQL', 'Tailwind CSS', 'JavaScript'],
+    categories: ['web'],
+    githubUrl: 'https://github.com/Gomit-Dev/UniGather'
+  }
+];
+
+export const TIMELINE: TimelineEntry[] = [
+  {
+    date: 'Jul 2025 to Aug 2025',
+    title: 'Full-Stack Web Development Training',
+    subtitle: 'CSE Pathshala',
+    description:
+      'Completed 35+ hours of live training covering Angular and Next.js, including server-side rendering (SSR), static site generation (SSG), file-based routing, and Next.js API routes.'
+  },
+  {
+    date: 'Aug 2023 to Present',
+    title: 'B.Tech in Computer Science & Engineering',
+    subtitle: 'Lovely Professional University',
+    description:
+      'Phagwara, Punjab. Core coursework in data structures, operating systems, computer networks, and object-oriented software engineering.'
+  },
+  {
+    date: 'Finalist · 500+ Participants',
+    title: 'ByteBash Coding Hackathon',
+    subtitle: 'Lovely Professional University',
+    description:
+      'Selected as a finalist out of 500+ competing participants.'
+  }
+];
+
+export const FAV_TOOLS = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'Node.js',
+  'Docker',
+  'PostgreSQL',
+  'Kotlin',
+  'Git'
+];
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: 'Full Stack Web Development: Angular and Next.js',
+    issuer: 'CSE Pathshala',
+    date: 'Aug 2025',
+    focus: 'SSR, SSG, Next.js API routes, and Angular architecture',
+    url: 'https://drive.google.com/file/d/1E10Hc5isPW39xohH5wMukqDwmSbAPOGH/view?usp=drive_link'
+  },
+  {
+    title: 'Cloud Computing',
+    issuer: 'NPTEL',
+    date: 'Apr 2025',
+    focus: 'Virtualization, distributed cloud models, and orchestration',
+    url: 'https://drive.google.com/file/d/1-WJOkLlxz5vU91STUcJiEuD8n1YKG7BG/view?usp=drive_link'
+  },
+  {
+    title: 'Fundamentals of Computer Networks',
+    issuer: 'Coursera',
+    date: 'Aug 2024',
+    focus: 'TCP/IP protocols, routing, DNS, and transport layers',
+    url: 'https://drive.google.com/file/d/1v4D5-VaqdoLq-goOiJNDlJIJIa1-hjfH/view?usp=drive_link'
+  },
+  {
+    title: 'Hardware and Operating Systems',
+    issuer: 'Coursera',
+    date: 'Verified',
+    focus: 'Process scheduling, memory management, and architecture',
+    url: 'https://drive.google.com/file/d/1CkJMVIybGk2saVvC6nhaydiLvsJH2sCe/view?usp=sharing'
+  },
+  {
+    title: 'MongoDB',
+    issuer: 'Course Certificate',
+    date: 'Verified',
+    focus: 'Document modeling, indexing, and aggregation pipelines',
+    url: 'https://drive.google.com/file/d/1v_QTtPcVk9K46KP7arv3xWwRVmgCTCHn/view?usp=sharing'
+  }
+];
+
+export const GUIDE_STOPS: GuideStop[] = [
+  {
+    id: 'home',
+    targetSelector: '#home',
+    label: 'Intro: Ashwani Kumar',
+    callout: 'I am AK-01, Ashwani\'s flight guide. Follow the line down from Intro to About Me, Expertise, Work, and Contact.'
+  },
+  {
+    id: 'about',
+    targetSelector: '#about',
+    label: 'About Me & LPU',
+    callout: 'B.Tech CSE at LPU, 35+ hours Next.js/Angular training at CSE Pathshala, and ByteBash finalist out of 500+ participants.'
+  },
+  {
+    id: 'expertise',
+    targetSelector: '#expertise',
+    label: 'Technical Expertise',
+    callout: 'Four core capabilities: full-stack web systems, real-time CRDT sync, sandboxed execution, and Kotlin Android.'
+  },
+  {
+    id: 'project-codearena',
+    targetSelector: '#project-codearena',
+    projectId: 'codearena',
+    label: '01 / CodeArena',
+    callout: 'Flagship build: real-time collaborative interview editor using Yjs CRDT, Socket.IO, WebRTC, and Docker execution sandboxes.'
+  },
+  {
+    id: 'project-local-market',
+    targetSelector: '#project-local-market',
+    projectId: 'local-market',
+    label: '02 / Local Shop Marketplace',
+    callout: 'Full-stack commerce app with geo-discovery, inventory/cart APIs, Firebase Auth, RBAC, and live Stripe checkout.'
+  },
+  {
+    id: 'project-opspulse',
+    targetSelector: '#project-opspulse',
+    projectId: 'opspulse',
+    label: '03 / OpsPulse Monitor',
+    callout: 'Live system telemetry dashboard streaming CPU, memory, and process lists over FastAPI WebSockets.'
+  },
+  {
+    id: 'project-flowguard',
+    targetSelector: '#project-flowguard',
+    projectId: 'flowguard',
+    label: '04 / FlowGuard',
+    callout: 'Water flow monitoring and automated stream changeover tracker built on React, Node.js, and MongoDB.'
+  },
+  {
+    id: 'project-unigather',
+    targetSelector: '#project-unigather',
+    projectId: 'unigather',
+    label: '05 / UniGather',
+    callout: 'Campus event discovery calendar built with PHP, MySQL PDO, Tailwind CSS, and JavaScript.'
+  },
+  {
+    id: 'credentials',
+    targetSelector: '#credentials',
+    label: 'Top 5 Credentials',
+    callout: 'Curated down to the 5 strongest credentials across full-stack web, cloud, networking, OS, and databases.'
+  },
+  {
+    id: 'contact',
+    targetSelector: '#contact',
+    label: 'Let\'s Work Together',
+    callout: 'Final stop. Send a message straight to Ashwani\'s inbox or copy his email in one click.'
+  }
+];
