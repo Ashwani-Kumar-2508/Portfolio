@@ -13,6 +13,7 @@ type FilterValue = 'all' | ProjectCategory;
 
 const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: 'all', label: `All (${1 + OTHER_PROJECTS.length + MORE_PROJECTS.length})` },
+  { value: 'ai', label: 'AI Tools' },
   { value: 'fullstack', label: 'Full-Stack' },
   { value: 'systems', label: 'Systems & Real-Time' },
   { value: 'web', label: 'Web' }
@@ -33,9 +34,9 @@ function RocketBeacon({ active }: { active: boolean }) {
       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
     >
       <svg width="15" height="15" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M24 5C18.5 11 16 18 16 26H32C32 18 29.5 11 24 5Z" fill="#141414" stroke="#141414" strokeWidth="2" />
-        <path d="M16 23L10 29L16 29V23Z" fill="#141414" />
-        <path d="M32 23L38 29L32 29V23Z" fill="#141414" />
+        <path d="M24 5C18.5 11 16 18 16 26H32C32 18 29.5 11 24 5Z" fill="#091321" stroke="#091321" strokeWidth="2" />
+        <path d="M16 23L10 29L16 29V23Z" fill="#091321" />
+        <path d="M32 23L38 29L32 29V23Z" fill="#091321" />
       </svg>
       <span>AK-01 Here</span>
     </motion.span>

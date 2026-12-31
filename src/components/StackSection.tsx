@@ -30,6 +30,17 @@ function renderCardIcon(id: string) {
           <circle cx="8" cy="17" r="1" fill="currentColor" />
         </svg>
       );
+    case 'ai-tools':
+    case 'testing':
+      return (
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" aria-hidden="true">
+          {id === 'ai-tools' ? (
+            <path d="M10 3L12.5 10L20 13L12.5 16L10 23L7.5 16L1 13L7.5 10ZM19 1V8M15.5 4.5H22.5" />
+          ) : (
+            <path d="M12 2L21 6V12Q21 18 12 22Q3 18 3 12V6ZM7 12L11 16L17 9" />
+          )}
+        </svg>
+      );
     default:
       return (
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
@@ -58,7 +69,7 @@ export default function StackSection() {
             </h2>
           </div>
           <p className="section-subtitle">
-            Four core areas covering collaborative frontends, isolated backend execution, databases, and native Kotlin Android apps.
+            From shared code editors to local AI search, here’s how I build and test software.
           </p>
         </motion.div>
 
@@ -66,10 +77,10 @@ export default function StackSection() {
           {EXPERTISE_CARDS.map((card, idx) => (
             <motion.article
               key={card.id}
-              className={`expertise-card ${card.staggered ? 'expertise-card--staggered' : ''}`}
+              className="expertise-card"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ y: card.staggered ? 18 : -6 }}
+              whileHover={{ y: -3 }}
               viewport={{ once: true, amount: 'some' }}
               transition={{ duration: 0.4, delay: idx * 0.05, ease: [0.22, 1, 0.36, 1] }}
             >

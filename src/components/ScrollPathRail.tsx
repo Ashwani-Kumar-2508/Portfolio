@@ -20,12 +20,12 @@ export function SectionConnector({ label }: { label: string }) {
       <svg className="connector-svg" viewBox="0 0 120 76" fill="none">
         <path
           d="M60 0 C60 28, 36 32, 60 44 C84 56, 60 60, 60 76"
-          stroke="#2C2C30"
+          stroke="#293e55"
           strokeWidth="2"
         />
         <motion.path
           d="M60 0 C60 28, 36 32, 60 44 C84 56, 60 60, 60 76"
-          stroke="#E36B5B"
+          stroke="#5eead4"
           strokeWidth="2.4"
           strokeLinecap="round"
           initial={{ pathLength: 0, opacity: 0.35 }}
@@ -37,7 +37,7 @@ export function SectionConnector({ label }: { label: string }) {
           cx="60"
           cy="44"
           r="4"
-          fill="#E36B5B"
+          fill="#5eead4"
           initial={{ scale: 0 }}
           whileInView={{ scale: 1 }}
           viewport={{ once: true, amount: 'some' }}
@@ -101,13 +101,13 @@ export default function ScrollPathRail({ containerRef }: ScrollPathRailProps) {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        <line x1="12" y1="0" x2="12" y2="240" stroke="#2C2C30" strokeWidth="2" />
+        <line x1="12" y1="0" x2="12" y2="240" stroke="#293e55" strokeWidth="2" />
         <motion.line
           x1="12"
           y1="0"
           x2="12"
           y2="240"
-          stroke="#E36B5B"
+          stroke="#5eead4"
           strokeWidth="2.5"
           style={{ pathLength }}
         />

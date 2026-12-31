@@ -50,7 +50,7 @@ export default function Hero({ onStartTour }: HeroProps) {
             </p>
 
             <p className="hero-lead">
-              I build web and Android apps for shopping locally, coding together and monitoring live systems. I’m open to internships and 2027 developer roles.
+              I build collaborative coding platforms, Android apps and tools that help developers find the right AI skills. I’m open to internships and 2027 developer roles.
             </p>
 
             <div className="hero-ctas">
@@ -92,27 +92,27 @@ export default function Hero({ onStartTour }: HeroProps) {
             <div className="scene">
               <span>Featured project</span><span>● Live</span>
               <svg viewBox="0 0 480 330" aria-hidden="true">
-                <circle cx="240" cy="166" r="133" fill="#ffbb85"/>
-                <g stroke="#241b1b" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
-                  <ellipse cx="245" cy="291" rx="179" ry="11" fill="#241b1b"/>
-                  <path d="M117 110H370V287H117Z" fill="#b04736"/>
-                  <path d="M107 110H350V287H107Z" fill="#ffebcc"/>
+                <circle cx="240" cy="166" r="133" fill="#d7f8f2"/>
+                <g stroke="#0d263d" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+                  <ellipse cx="245" cy="291" rx="179" ry="11" fill="#0d263d"/>
+                  <path d="M117 110H370V287H117Z" fill="#31688b"/>
+                  <path d="M107 110H350V287H107Z" fill="#f3f8ff"/>
                   <path d="M125 165H245V259H125ZM264 165H331V286H264Z" fill="#263438"/>
                   <path d="M142 231L188 185M163 235L210 188M283 218L312 189" stroke="#506062" strokeWidth="8"/>
-                  <path d="M118 253H252V265H118ZM120 67H357V94H120Z" fill="#ff885d"/>
-                  <path d="M111 57H365V70H111Z" fill="#fff3d9"/>
+                  <path d="M118 253H252V265H118ZM120 67H357V94H120Z" fill="#54adcb"/>
+                  <path d="M111 57H365V70H111Z" fill="#f3f8ff"/>
                   {Array.from({length:9}, (_, i) => (
                     <path key={i} transform={`translate(${85+i*34} 0)`}
                       d={`M0 125 L${35-i*8} 89 h26 L34 125 v8 a17 17 0 0 1 -34 0Z`}
-                      fill={i%2 ? '#fff4dd' : '#eb553c'}/>
+                      fill={i%2 ? '#f3f8ff' : '#197e99'}/>
                   ))}
                   <path d="M85 125H391M185 166V252M276 230V242" />
                   <path d="M300 174l-22 26h43Z" fill="none"/>
-                  <rect x="273" y="195" width="51" height="22" rx="4" fill="#ffcf7d"/>
+                  <rect x="273" y="195" width="51" height="22" rx="4" fill="#ffd98e"/>
                   <text x="299" y="211" textAnchor="middle" stroke="none" fontSize="14" fontWeight="bold">OPEN</text>
                   {[84,382].map(x => <g key={x} transform={`translate(${x} 0)`}>
-                    <path d="M0 256Q-46 244 -32 217Q-15 205 -10 235Q-23 185 1 185Q19 185 9 229Q33 193 35 224Q39 246 0 256Z" fill="#548c68"/>
-                    <path d="M-23 251H23L17 289H-17Z" fill="#ff9d62"/>
+                    <path d="M0 256Q-46 244 -32 217Q-15 205 -10 235Q-23 185 1 185Q19 185 9 229Q33 193 35 224Q39 246 0 256Z" fill="#279978"/>
+                    <path d="M-23 251H23L17 289H-17Z" fill="#78b8e6"/>
                   </g>)}
                   <path d="M55 84h20m-10 -10v20M402 54h26m-13 -13v26M418 162h14m-7 -7v14"/>
                 </g>

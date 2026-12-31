@@ -72,9 +72,9 @@ export default function Navbar() {
         <div className="container nav-inner">
           <a className="brand-mark" href="#home">
             <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <circle cx="14" cy="14" r="11" stroke="#F5F4F0" strokeWidth="1.5" />
-              <circle cx="14" cy="14" r="6.5" stroke="#E36B5B" strokeWidth="1.5" />
-              <circle cx="14" cy="14" r="2.2" fill="#F5F4F0" />
+              <circle cx="14" cy="14" r="11" stroke="#f1f6ff" strokeWidth="1.5" />
+              <circle cx="14" cy="14" r="6.5" stroke="#5eead4" strokeWidth="1.5" />
+              <circle cx="14" cy="14" r="2.2" fill="#f1f6ff" />
             </svg>
             <span>{PROFILE.brand}</span>
           </a>

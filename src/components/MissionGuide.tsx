@@ -121,14 +121,14 @@ export default function MissionGuide({
                   transition={motionPaused ? undefined : { duration: 2.2, repeat: 2, ease: 'easeInOut' }}
                 >
                   <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                    <path d="M24 5C18.5 11 16 18 16 26H32C32 18 29.5 11 24 5Z" fill="#1B1B1D" stroke="#F5F4F0" strokeWidth="2" />
-                    <rect x="19" y="16" width="10" height="6" rx="3" fill="#141414" stroke="#E36B5B" strokeWidth="1.5" />
-                    <circle cx="22" cy="19" r="1.2" fill="#F5F4F0" />
-                    <circle cx="26" cy="19" r="1.2" fill="#F5F4F0" />
-                    <path d="M16 23L10 29L16 29V23Z" fill="#E36B5B" />
-                    <path d="M32 23L38 29L32 29V23Z" fill="#E36B5B" />
-                    <path d="M20 26L22 31H26L28 26H20Z" fill="#6E6D74" />
-                    <path d="M22 33L24 41L26 33H22Z" fill="#E36B5B" />
+                    <path d="M24 5C18.5 11 16 18 16 26H32C32 18 29.5 11 24 5Z" fill="#102035" stroke="#f1f6ff" strokeWidth="2" />
+                    <rect x="19" y="16" width="10" height="6" rx="3" fill="#091321" stroke="#5eead4" strokeWidth="1.5" />
+                    <circle cx="22" cy="19" r="1.2" fill="#f1f6ff" />
+                    <circle cx="26" cy="19" r="1.2" fill="#f1f6ff" />
+                    <path d="M16 23L10 29L16 29V23Z" fill="#5eead4" />
+                    <path d="M32 23L38 29L32 29V23Z" fill="#5eead4" />
+                    <path d="M20 26L22 31H26L28 26H20Z" fill="#688399" />
+                    <path d="M22 33L24 41L26 33H22Z" fill="#5eead4" />
                   </svg>
                 </motion.div>
                 <div>

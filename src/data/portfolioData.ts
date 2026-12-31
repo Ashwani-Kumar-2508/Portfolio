@@ -1,4 +1,4 @@
-export type ProjectCategory = 'fullstack' | 'systems' | 'web';
+export type ProjectCategory = 'fullstack' | 'systems' | 'web' | 'ai';
 
 export interface ProjectItem {
   id: string;
@@ -38,7 +38,6 @@ export interface ExpertiseCard {
   title: string;
   summary: string;
   tools: string[];
-  staggered?: boolean;
 }
 
 export interface CertificationItem {
@@ -89,6 +88,7 @@ export const LEETCODE_PROFILE = {
 
 export const KINETIC_TOPICS = [
   'TypeScript',
+  'AI tooling & MCP',
   'React & Next.js',
   'Node.js & Express',
   'Yjs CRDT & Socket.IO',
@@ -111,8 +111,7 @@ export const EXPERTISE_CARDS: ExpertiseCard[] = [
     number: '02',
     title: 'Real-Time & CRDT Architecture',
     summary: 'Conflict-free collaborative state synchronization, WebSocket telemetry streams, and peer media signaling.',
-    tools: ['Yjs (CRDT)', 'Socket.IO', 'WebRTC', 'FastAPI WebSockets'],
-    staggered: true
+    tools: ['Yjs (CRDT)', 'Socket.IO', 'WebRTC', 'FastAPI WebSockets']
   },
   {
     id: 'backend-infra',
@@ -122,12 +121,25 @@ export const EXPERTISE_CARDS: ExpertiseCard[] = [
     tools: ['Docker', 'PostgreSQL', 'MongoDB', 'JWT & RBAC', 'Linux']
   },
   {
-    id: 'android-kotlin',
+    id: 'ai-tools',
     number: '04',
+    title: 'AI Developer Tools',
+    summary: 'I contributed to Skillpick, where local semantic search finds skills for a coding task. I built a playground and a CLI view that explains each match.',
+    tools: ['Semantic search', 'MCP', 'TypeScript', 'Node.js']
+  },
+  {
+    id: 'testing',
+    number: '05',
+    title: 'Testing & Reliability',
+    summary: 'I test what happens when payments arrive twice, reservations expire or a checkout stops halfway through.',
+    tools: ['Vitest', 'Jest', 'Stripe webhooks', 'Git']
+  },
+  {
+    id: 'android-kotlin',
+    number: '06',
     title: 'Native Android Development',
     summary: 'Modern declarative Android interfaces and local persistence built with Kotlin, Material 3, and Jetpack Compose.',
-    tools: ['Kotlin', 'Jetpack Compose', 'Java', 'Android Studio'],
-    staggered: true
+    tools: ['Kotlin', 'Jetpack Compose', 'Java', 'Android Studio']
   }
 ];
 
@@ -193,8 +205,27 @@ export const CODEARENA_NODES: ArchitectureNode[] = [
 
 export const OTHER_PROJECTS: ProjectItem[] = [
   {
+    id: 'skillpick',
+    index: '02 / Open Source',
+    label: 'AI Developer Tools',
+    date: 'Dec 2026',
+    role: 'Open-source contributor',
+    title: 'Skillpick',
+    description: 'Describe a coding task and Skillpick recommends up to three relevant skills from 1,200 public skills and your private collection. Search runs locally.',
+    challenge: 'Developers need to understand why a skill fits their task before installing it or connecting it to a coding assistant.',
+    solution: [
+      'Built a playground with eight example searches and setup commands for seven assistants, including Claude Code and Codex.',
+      'Added guided CLI setup and automatic retries for interrupted downloads.',
+      'Added plain-text explanations so developers can compare search results in the terminal.'
+    ],
+    tags: ['TypeScript', 'Node.js', 'Vitest', 'Model Context Protocol (MCP)'],
+    categories: ['ai', 'web'],
+    githubUrl: 'https://github.com/Piyush01singh/skillpick',
+    liveUrl: 'https://skillpick-site.vercel.app/'
+  },
+  {
     id: 'local-market',
-    index: '02 / Full-Stack Commerce',
+    index: '03 / Full-Stack Commerce',
     label: 'Full-Stack',
     date: '2025 to 2026',
     role: 'Full-Stack Developer',
@@ -215,7 +246,7 @@ export const OTHER_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'opspulse',
-    index: '03 / Telemetry',
+    index: '04 / Telemetry',
     label: 'Systems & Real-Time',
     date: 'Feb 2026',
     role: 'Backend & UI Developer',
@@ -234,7 +265,7 @@ export const OTHER_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'flowguard',
-    index: '04 / Monitoring',
+    index: '05 / Monitoring',
     label: 'Full-Stack',
     date: 'Dec 2025',
     role: 'Full-Stack Developer',
@@ -253,7 +284,7 @@ export const OTHER_PROJECTS: ProjectItem[] = [
   },
   {
     id: 'unigather',
-    index: '05 / Campus Web App',
+    index: '06 / Campus Web App',
     label: 'Web',
     date: '2025',
     role: 'Web Developer',
@@ -362,7 +393,7 @@ export const GUIDE_STOPS: GuideStop[] = [
     id: 'expertise',
     targetSelector: '#expertise',
     label: 'Technical Expertise',
-    callout: 'Four core capabilities: full-stack web systems, real-time CRDT sync, sandboxed execution, and Kotlin Android.'
+    callout: 'Explore web development, real-time collaboration, backend systems, AI tools, testing and Android.'
   },
   {
     id: 'project-codearena',
@@ -372,31 +403,38 @@ export const GUIDE_STOPS: GuideStop[] = [
     callout: 'Flagship build: real-time collaborative interview editor using Yjs CRDT, Socket.IO, WebRTC, and Docker execution sandboxes.'
   },
   {
+    id: 'project-skillpick',
+    targetSelector: '#project-skillpick',
+    projectId: 'skillpick',
+    label: '02 / Skillpick',
+    callout: 'Try my Skillpick playground to see how local search matches a coding task to relevant AI skills.'
+  },
+  {
     id: 'project-local-market',
     targetSelector: '#project-local-market',
     projectId: 'local-market',
-    label: '02 / Local Shop Marketplace',
+    label: '03 / Local Shop Marketplace',
     callout: 'Full-stack commerce app with geo-discovery, inventory/cart APIs, Firebase Auth, RBAC, and live Stripe checkout.'
   },
   {
     id: 'project-opspulse',
     targetSelector: '#project-opspulse',
     projectId: 'opspulse',
-    label: '03 / OpsPulse Monitor',
+    label: '04 / OpsPulse Monitor',
     callout: 'Live system telemetry dashboard streaming CPU, memory, and process lists over FastAPI WebSockets.'
   },
   {
     id: 'project-flowguard',
     targetSelector: '#project-flowguard',
     projectId: 'flowguard',
-    label: '04 / FlowGuard',
+    label: '05 / FlowGuard',
     callout: 'Water flow monitoring and automated stream changeover tracker built on React, Node.js, and MongoDB.'
   },
   {
     id: 'project-unigather',
     targetSelector: '#project-unigather',
     projectId: 'unigather',
-    label: '05 / UniGather',
+    label: '06 / UniGather',
     callout: 'Campus event discovery calendar built with PHP, MySQL PDO, Tailwind CSS, and JavaScript.'
   },
   {
@@ -421,25 +459,12 @@ export const MORE_PROJECTS: {
   site?: string;
 }[] = [
   {
-    repo: 'Nexus_Agent', title: 'Maya by Aayvu Labs', category: 'systems',
+    repo: 'Nexus_Agent', title: 'Maya by Aayvu Labs', category: 'ai',
     summary: 'A Windows 11 voice assistant that opens apps and organizes files with spoken commands in English or Hinglish.',
     site: 'https://maya.aayvulabs.com/windows'
-  },
-  {
-    repo: 'CoffeShop', title: 'The Roasted Bean', category: 'web',
-    summary: 'A café website for visitors exploring the menu at The Roasted Bean in Phagwara.',
-    site: 'https://coffe-shop-pearl.vercel.app/'
-  },
-  {
-    repo: 'HotelBookingManagement', title: 'GrandView', category: 'fullstack',
-    summary: 'A hotel management system that pairs a React interface with Django to manage rooms and reservations.'
   },
   {
     repo: 'API-Station', title: 'API Station', category: 'web',
     summary: 'Search for recipes, books and TV shows or check city forecasts from a single React app backed by public APIs.'
   },
-  {
-    repo: 'CityExplorer', title: 'City Explorer', category: 'web',
-    summary: 'A responsive travel guide to landmarks in twelve cities, built with HTML, CSS and Bootstrap.'
-  }
 ];
