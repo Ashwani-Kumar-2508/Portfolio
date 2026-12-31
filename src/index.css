@@ -1267,3 +1267,71 @@ img {
   .hero-ctas { display: flex; flex-direction: row; flex-wrap: wrap; }
   .hero-ctas .btn { width: auto; padding-inline: 15px; }
 }
+
+.journey-rail-wrap {
+  display: none;
+}
+
+@media (min-width: 1460px) {
+  .journey-rail-wrap {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .journey-rail-svg {
+    width: 16px;
+    height: 264px;
+    flex-shrink: 0;
+  }
+
+  .journey-waypoints {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .journey-dot-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 10px 0 4px;
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: color 0.2s ease;
+  }
+
+  .journey-dot-btn:hover,
+  .journey-dot-btn.is-current {
+    color: var(--text-primary);
+  }
+
+  .journey-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-control);
+    background: var(--bg-canvas);
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .journey-dot-btn.is-reached .journey-dot {
+    border-color: var(--accent);
+    background: var(--accent);
+  }
+
+  .journey-dot-btn.is-current .journey-dot {
+    transform: scale(1.3);
+  }
+}
