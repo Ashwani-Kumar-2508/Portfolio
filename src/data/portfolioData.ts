@@ -200,7 +200,7 @@ export const OTHER_PROJECTS: ProjectItem[] = [
     role: 'Full-Stack Developer',
     title: 'Local Shop Marketplace',
     description:
-      'Full-stack marketplace connecting local merchants with nearby buyers through location-based shop discovery, inventory/cart REST APIs, Firebase Auth, RBAC, Cloudinary uploads, and Stripe checkout.',
+      'Find shops on a map, compare nearby products and check out across multiple stores. Each merchant manages their own stock and orders.',
     challenge:
       'Local shopkeepers need a single storefront to manage inventory and accept secure online payments while nearby customers discover products by location.',
     solution: [
@@ -209,7 +209,7 @@ export const OTHER_PROJECTS: ProjectItem[] = [
       'Added Stripe checkout integration and deployed the live React + Vite frontend on Vercel.'
     ],
     tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Firebase', 'Stripe'],
-    categories: ['fullstack'],
+    categories: ['fullstack', 'web'],
     githubUrl: 'https://github.com/Ashwani-Kumar-2508/local-Market',
     liveUrl: 'https://localshopfront.vercel.app/'
   },
@@ -248,7 +248,7 @@ export const OTHER_PROJECTS: ProjectItem[] = [
       'Implemented React + Tailwind monitoring views for live stream status and changeover inspection.'
     ],
     tags: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS'],
-    categories: ['fullstack'],
+    categories: ['fullstack', 'web'],
     githubUrl: 'https://github.com/Ashwani-Kumar-2508/FlowGuard'
   },
   {
@@ -410,5 +410,36 @@ export const GUIDE_STOPS: GuideStop[] = [
     targetSelector: '#contact',
     label: 'Let\'s Work Together',
     callout: 'Final stop. Send a message straight to Ashwani\'s inbox or copy his email in one click.'
+  }
+];
+
+export const MORE_PROJECTS: {
+  repo: string;
+  title: string;
+  summary: string;
+  category: ProjectCategory;
+  site?: string;
+}[] = [
+  {
+    repo: 'Nexus_Agent', title: 'Maya by Aayvu Labs', category: 'systems',
+    summary: 'A Windows 11 voice assistant that opens apps and organizes files with spoken commands in English or Hinglish.',
+    site: 'https://maya.aayvulabs.com/windows'
+  },
+  {
+    repo: 'CoffeShop', title: 'The Roasted Bean', category: 'web',
+    summary: 'A café website for visitors exploring the menu at The Roasted Bean in Phagwara.',
+    site: 'https://coffe-shop-pearl.vercel.app/'
+  },
+  {
+    repo: 'HotelBookingManagement', title: 'GrandView', category: 'fullstack',
+    summary: 'A hotel management system that pairs a React interface with Django to manage rooms and reservations.'
+  },
+  {
+    repo: 'API-Station', title: 'API Station', category: 'web',
+    summary: 'Search for recipes, books and TV shows or check city forecasts from a single React app backed by public APIs.'
+  },
+  {
+    repo: 'CityExplorer', title: 'City Explorer', category: 'web',
+    summary: 'A responsive travel guide to landmarks in twelve cities, built with HTML, CSS and Bootstrap.'
   }
 ];

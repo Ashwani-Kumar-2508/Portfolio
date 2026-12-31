@@ -1,6 +1,6 @@
-import { type MouseEvent, useEffect, useState } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { KINETIC_TOPICS, PROFILE } from '../data/portfolioData';
+import { useEffect, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { OTHER_PROJECTS, KINETIC_TOPICS, PROFILE } from '../data/portfolioData';
 
 interface HeroProps {
   onStartTour: () => void;
@@ -29,53 +29,34 @@ export default function Hero({ onStartTour }: HeroProps) {
     return () => window.clearInterval(id);
   }, []);
 
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [6, -6]), { stiffness: 220, damping: 24 });
-  const rotateY = useSpring(useTransform(rawX, [-0.5, 0.5], [-6, 6]), { stiffness: 220, damping: 24 });
-
-  const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    rawX.set((event.clientX - rect.left) / rect.width - 0.5);
-    rawY.set((event.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
-  };
+  const shop = OTHER_PROJECTS.find(project => project.id === 'local-market')!;
 
   return (
     <>
       <section id="home" className="hero-section">
         <div className="container hero-grid">
-          <motion.div
-            className="hero-copy"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div className="hero-copy">
             <div className="status-row">
               <span className="status-dot" aria-hidden="true" />
-              <span>Available for internships and 2027 developer roles</span>
+              <span>{PROFILE.location} · {localTime} IST</span>
             </div>
 
             <h1 className="hero-title">
-              Full-Stack <span className="serif-italic">&amp; Android</span> Developer.
+              Ashwani <span className="serif-italic">Kumar</span>
             </h1>
 
             <p className="hero-subline">
-              BASED IN {PROFILE.location.toUpperCase()} · {PROFILE.timezone} ({localTime} IST)
+              {PROFILE.role}
             </p>
 
             <p className="hero-lead">
-              Final-year B.Tech Computer Science student at Lovely Professional University. I build real-time collaborative systems, Dockerized backend services, full-stack web products, and Kotlin Android applications.
+              I build web and Android apps for shopping locally, coding together and monitoring live systems. I’m open to internships and 2027 developer roles.
             </p>
 
             <div className="hero-ctas">
-              <a href="#work" className="btn btn-primary">Explore Selected Work</a>
+              <a href="#work" className="btn btn-primary">View projects ↓</a>
               <button type="button" className="btn btn-outline" onClick={onStartTour}>
-                Launch Guided Tour
+                Guided tour
               </button>
             </div>
 
@@ -105,40 +86,40 @@ export default function Hero({ onStartTour }: HeroProps) {
                 <span>LeetCode</span>
               </a>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="hero-visual-col"
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <a className="emblem-bubble" href="#about">
-              <span className="status-dot" aria-hidden="true" />
-              <span>Hi, I am Ashwani · B.Tech CSE (2023 to 2027)</span>
-            </a>
-            <div className="emblem-stage">
-              <svg className="emblem-orbit-svg" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-                <path d="M18 110C48 32 140 10 250 18" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
-                <path d="M402 310C372 388 280 410 170 402" stroke="currentColor" strokeWidth="1" />
+          <a className="spotlight" href={shop.liveUrl} target="_blank" rel="noopener noreferrer">
+            <div className="scene">
+              <span>Featured project</span><span>● Live</span>
+              <svg viewBox="0 0 480 330" aria-hidden="true">
+                <circle cx="240" cy="166" r="133" fill="#ffbb85"/>
+                <g stroke="#241b1b" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round">
+                  <ellipse cx="245" cy="291" rx="179" ry="11" fill="#241b1b"/>
+                  <path d="M117 110H370V287H117Z" fill="#b04736"/>
+                  <path d="M107 110H350V287H107Z" fill="#ffebcc"/>
+                  <path d="M125 165H245V259H125ZM264 165H331V286H264Z" fill="#263438"/>
+                  <path d="M142 231L188 185M163 235L210 188M283 218L312 189" stroke="#506062" strokeWidth="8"/>
+                  <path d="M118 253H252V265H118ZM120 67H357V94H120Z" fill="#ff885d"/>
+                  <path d="M111 57H365V70H111Z" fill="#fff3d9"/>
+                  {Array.from({length:9}, (_, i) => (
+                    <path key={i} transform={`translate(${85+i*34} 0)`}
+                      d={`M0 125 L${35-i*8} 89 h26 L34 125 v8 a17 17 0 0 1 -34 0Z`}
+                      fill={i%2 ? '#fff4dd' : '#eb553c'}/>
+                  ))}
+                  <path d="M85 125H391M185 166V252M276 230V242" />
+                  <path d="M300 174l-22 26h43Z" fill="none"/>
+                  <rect x="273" y="195" width="51" height="22" rx="4" fill="#ffcf7d"/>
+                  <text x="299" y="211" textAnchor="middle" stroke="none" fontSize="14" fontWeight="bold">OPEN</text>
+                  {[84,382].map(x => <g key={x} transform={`translate(${x} 0)`}>
+                    <path d="M0 256Q-46 244 -32 217Q-15 205 -10 235Q-23 185 1 185Q19 185 9 229Q33 193 35 224Q39 246 0 256Z" fill="#548c68"/>
+                    <path d="M-23 251H23L17 289H-17Z" fill="#ff9d62"/>
+                  </g>)}
+                  <path d="M55 84h20m-10 -10v20M402 54h26m-13 -13v26M418 162h14m-7 -7v14"/>
+                </g>
               </svg>
-              <motion.div
-                className="emblem-frame"
-                style={{ rotateX, rotateY, transformPerspective: 900 }}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeave}
-              >
-                <img
-                  src="/ak-emblem.jpg"
-                  alt="Ashwani Kumar geometric AK developer emblem"
-                  width={1024}
-                  height={1024}
-                  fetchPriority="high"
-                  className="emblem-img"
-                />
-              </motion.div>
             </div>
-          </motion.div>
+            <div className="spot-caption"><div><h2>LocalShop</h2><p>Neighborhood marketplace</p></div><strong>Visit site ↗</strong></div>
+          </a>
         </div>
       </section>
 

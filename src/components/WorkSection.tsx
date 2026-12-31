@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   CODEARENA_NODES,
   CODEARENA_PROJECT,
-  OTHER_PROJECTS,
+  OTHER_PROJECTS, MORE_PROJECTS, PROFILE,
   type ProjectCategory,
   type ProjectItem
 } from '../data/portfolioData';
@@ -12,7 +12,7 @@ import CaseStudyModal from './CaseStudyModal';
 type FilterValue = 'all' | ProjectCategory;
 
 const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
-  { value: 'all', label: 'All (5)' },
+  { value: 'all', label: `All (${1 + OTHER_PROJECTS.length + MORE_PROJECTS.length})` },
   { value: 'fullstack', label: 'Full-Stack' },
   { value: 'systems', label: 'Systems & Real-Time' },
   { value: 'web', label: 'Web' }
@@ -61,7 +61,8 @@ export default function WorkSection({
   const visibleOthers = OTHER_PROJECTS.filter(
     (p) => filter === 'all' || p.categories.includes(filter)
   );
-  const visibleCount = (showFlagship ? 1 : 0) + visibleOthers.length;
+  const more = MORE_PROJECTS.filter(p => filter === 'all' || p.category === filter);
+  const visibleCount = more.length + (showFlagship ? 1 : 0) + visibleOthers.length;
 
   const activeNode = CODEARENA_NODES.find((n) => n.id === selectedNodeId) ?? CODEARENA_NODES[0];
 
@@ -78,15 +79,15 @@ export default function WorkSection({
           <div>
             <span className="mono-label">03 / Portfolio</span>
             <h2 className="section-title">
-              Selected <span className="serif-italic">Work..</span>
+              Selected <span className="serif-italic">Work.</span>
             </h2>
           </div>
           <p className="section-subtitle">
-            Wide case-study rows with interactive architecture notes, source repositories, and live deployments.
+            Explore the design decisions behind my projects, try a live app or browse the source code.
           </p>
         </motion.div>
 
-        <div className="filter-bar" role="tablist" aria-label="Filter projects by category">
+        <div className="filter-bar" role="group" aria-label="Filter projects by category">
           {FILTER_OPTIONS.map((option) => {
             const selected = filter === option.value;
             return (
@@ -94,8 +95,7 @@ export default function WorkSection({
                 key={option.value}
                 className="filter-tab"
                 type="button"
-                role="tab"
-                aria-selected={selected}
+                aria-pressed={selected}
                 onClick={() => setFilter(option.value)}
               >
                 {selected && (
@@ -287,6 +287,15 @@ export default function WorkSection({
               </motion.article>
             );
           })}
+          {more.map(project => (
+            <article className="compact-project" key={project.repo}>
+              <div><h3>{project.title}</h3><p>{project.summary}</p></div>
+              <div>
+                {project.site && <a href={project.site} target="_blank" rel="noreferrer">Visit site ↗</a>}
+                <a href={`${PROFILE.githubUrl}/${project.repo}`} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}>GitHub ↗</a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
 

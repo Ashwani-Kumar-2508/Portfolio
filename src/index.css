@@ -655,7 +655,7 @@ img {
   border-color: var(--accent-coral);
 }
 
-.filter-tab[aria-selected="true"] {
+.filter-tab[aria-pressed="true"] {
   color: var(--bg-canvas);
   border-color: var(--accent-coral);
 }
@@ -1634,4 +1634,59 @@ img {
   html {
     scroll-behavior: auto;
   }
+}
+
+.hero-grid { align-items: center; }
+.hero-title {
+  font-size: clamp(3rem, 6.3vw, 5.5rem);
+  letter-spacing: -.065em;
+  text-transform: none;
+  line-height: 1.08;
+}
+.hero-title .serif-italic { color: #ff9278; letter-spacing: -.035em; margin-left: .06em; }
+.hero-subline { font: 500 clamp(1rem, 2vw, 1.45rem) Poppins, sans-serif; color: var(--text-primary); }
+.hero-lead { max-width: 52ch; }
+.spotlight {
+  display: block;
+  width: min(100%, 510px);
+  justify-self: center;
+  background: #211f20;
+  border: 1px solid #50403b;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 22px 60px #0004;
+}
+.scene {
+  background: radial-gradient(#74291c33 1px, transparent 1px) 0 0 / 15px 15px, #f4876c;
+  color: #341b17;
+  padding: 20px 22px 10px;
+  font: bold .8rem monospace;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.scene span + span { float: right; }
+.scene svg { display: block; width: 100%; transition: transform .35s ease; }
+.spot-caption, .compact-project {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px;
+  flex-wrap: wrap;
+}
+.spot-caption p, .compact-project p { color: #c2bfbb; font-size: .9rem; max-width: 68ch; }
+.spot-caption strong, .compact-project a { color: #ff9982; font-size: .93rem; }
+.compact-project { border-top: 1px solid var(--border-control); }
+.compact-project a { display: inline-block; padding: 10px 0; }
+.compact-project a + a { margin-left: 22px; }
+.compact-project a:hover, .spotlight:hover strong { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .spotlight:hover svg { transform: translateY(-5px); }
+}
+@media (max-width: 600px) {
+  .spot-caption, .compact-project { padding: 16px; gap: 8px; }
+  .spot-caption p { font-size: .77rem; }
+  .hero-title { font-size: 11.2vw; }
+  .hero-ctas { display: flex; flex-direction: row; flex-wrap: wrap; }
+  .hero-ctas .btn { width: auto; padding-inline: 15px; }
 }

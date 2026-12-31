@@ -14,9 +14,7 @@ export default function MissionGuide({
   tourTrigger
 }: MissionGuideProps) {
   const [stopIndex, setStopIndex] = useState(0);
-  const [minimized, setMinimized] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth < 760 : false
-  );
+  const [minimized, setMinimized] = useState(true);
   const [motionPaused, setMotionPaused] = useState(false);
 
   const { scrollYProgress } = useScroll();
