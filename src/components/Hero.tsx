@@ -1,4 +1,4 @@
-import OrbitalHero from './OrbitalHero';
+import DeskHero from './DeskHero';
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -76,7 +76,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <OrbitalHero />
+        <DeskHero />
       </div>
     </section>
   );
