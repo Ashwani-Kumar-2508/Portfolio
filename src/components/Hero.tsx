@@ -1,3 +1,4 @@
+import OrbitalHero from './OrbitalHero';
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -75,7 +76,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <img className="ai-avatar" src="/ai-avatar.png" alt="" width="440" height="440" />
+        <OrbitalHero />
       </div>
     </section>
   );
