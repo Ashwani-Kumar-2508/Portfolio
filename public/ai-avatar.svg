@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 430" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#28dfca" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#18ccd9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x2=".65" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset=".55" stop-color="#d9f6fc"/>
+      <stop offset=".85" stop-color="#87abc6"/>
+      <stop offset="1" stop-color="#49809c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".2" y2="1">
+      <stop stop-color="#36657c"/>
+      <stop offset=".48" stop-color="#102942"/>
+      <stop offset="1" stop-color="#071529"/>
+    </linearGradient>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path id="expression" d="M170 182v24m86-24v24m-60 16q16 15 32 0"/>
+    <path id="spark" d="M0-12Q1 0 12 0Q1 1 0 12Q-1 1-12 0Q-1-1 0-12" fill="#86ffec"/>
+  </defs>
+  <circle cx="240" cy="215" r="214" fill="url(#halo)"/>
+  <g stroke="#60ebdd">
+    <circle cx="240" cy="215" r="181" opacity=".2"/>
+    <circle cx="240" cy="215" r="196" opacity=".45" stroke-dasharray="1 10" stroke-width="3"/>
+    <ellipse cx="240" cy="215" rx="232" ry="84" transform="rotate(-27 240 215)" opacity=".34"/>
+  </g>
+  <use href="#spark" x="81" y="106"/>
+  <use href="#spark" x="398" y="308"/>
+  <use href="#spark" x="374" y="66"/>
+  <ellipse cx="236" cy="396" rx="80" ry="5" fill="#32dcca" opacity=".28" filter="url(#glow)"/>
+  <g stroke="#122c44" stroke-width="5">
+    <path d="M177 295Q125 292 124 345Q139 364 174 329M308 295Q360 292 361 345Q346 364 311 329" fill="url(#shell)"/>
+    <path d="M169 287C156 319 181 378 238 378S322 323 310 287Q238 248 169 287Z" fill="url(#shell)"/>
+    <rect x="202" y="307" width="67" height="39" rx="15" fill="url(#glass)"/>
+    <path d="M221 320l-7 7 7 6m28-13 7 7-7 6m-11-16-6 19" stroke="#65f6de" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(-7 236 188)">
+    <path d="M253 102L273 54" stroke="#94b9d2" stroke-width="7"/>
+    <circle cx="273" cy="54" r="16" fill="#42f3dc" filter="url(#glow)"/>
+    <circle cx="273" cy="54" r="11" fill="#65f6de" stroke="#cdfdfb" stroke-width="3"/>
+    <rect x="85" y="153" width="306" height="81" rx="30" fill="url(#glass)" stroke="#6cd6d3" stroke-width="4"/>
+    <rect x="102" y="87" width="270" height="201" rx="89" fill="url(#shell)" stroke="#a8dce8" stroke-width="3"/>
+    <rect x="117" y="121" width="220" height="142" rx="65" fill="url(#glass)" stroke="#6f98aa" stroke-width="5"/>
+    <path d="M140 161Q159 131 210 133" stroke="white" stroke-width="5" opacity=".28" stroke-linecap="round"/>
+    <g stroke="#5effe7" stroke-linecap="round" stroke-width="13">
+      <use href="#expression" filter="url(#glow)"/>
+      <use href="#expression" stroke-width="9"/>
+    </g>
+    <rect x="348" y="162" width="35" height="67" rx="17" fill="url(#shell)" stroke="#315270" stroke-width="4"/>
+    <path d="M366 181v29" stroke="#087d83" stroke-width="6" stroke-linecap="round"/>
+  </g>
+</svg>

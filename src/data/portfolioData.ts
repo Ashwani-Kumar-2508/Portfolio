@@ -71,32 +71,6 @@ export const PROFILE = {
   leetcodeUrl: 'https://leetcode.com/u/Ashwanikumar2104/'
 } as const;
 
-export const LEETCODE_PROFILE = {
-  handle: 'Ashwanikumar2104',
-  url: 'https://leetcode.com/u/Ashwanikumar2104/',
-  totalSolved: 442,
-  easySolved: 158,
-  mediumSolved: 215,
-  hardSolved: 69,
-  activeDays: 238,
-  maxStreak: 84,
-  ranking: '#281,453',
-  primaryLanguage: 'Java (389) · SQL (50)',
-  highlightBadge: '200 Days Badge 2026'
-} as const;
-
-export const KINETIC_TOPICS = [
-  'TypeScript',
-  'AI tooling & MCP',
-  'React & Next.js',
-  'Node.js & Express',
-  'Yjs CRDT & Socket.IO',
-  'Docker Execution Workers',
-  'PostgreSQL & MongoDB',
-  'Kotlin & Jetpack Compose',
-  'FastAPI WebSockets'
-];
-
 export const EXPERTISE_CARDS: ExpertiseCard[] = [
   {
     id: 'fullstack-web',
@@ -326,17 +300,6 @@ export const TIMELINE: TimelineEntry[] = [
   }
 ];
 
-export const FAV_TOOLS = [
-  'TypeScript',
-  'React',
-  'Next.js',
-  'Node.js',
-  'Docker',
-  'PostgreSQL',
-  'Kotlin',
-  'Git'
-];
-
 export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: 'Full Stack Web Development: Angular and Next.js',
@@ -386,7 +349,7 @@ export const GUIDE_STOPS: GuideStop[] = [
     id: 'about',
     targetSelector: '#about',
     label: 'About Me & LPU',
-    callout: 'B.Tech CSE at LPU, 442 LeetCode problems solved (Java & SQL), 35+ hours Next.js/Angular training, and ByteBash finalist.'
+    callout: 'Learn about my engineering projects, training at CSE Pathshala and experience as a ByteBash finalist.'
   },
   {
     id: 'expertise',
