@@ -102,8 +102,7 @@ export default function Navbar() {
             <a
               className="btn btn-primary btn-sm"
               href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download
             >
               Download Resume
             </a>
@@ -171,8 +170,7 @@ export default function Navbar() {
             <a
               className="btn btn-primary"
               href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download
             >
               Download Resume
             </a>

@@ -65,7 +65,7 @@ export const PROFILE = {
   phoneHref: 'tel:+918210985850',
   location: 'Jalandhar, India',
   timezone: 'UTC/GMT +5:30',
-  resumeUrl: 'https://drive.google.com/file/d/1pFW-1t8Q8CewgJS91vH25Xb3pLMq0x-j/view?usp=sharing',
+  resumeUrl: '/Ashwani-Kumar-Resume.pdf',
   githubUrl: 'https://github.com/Ashwani-Kumar-2508',
   linkedinUrl: 'https://www.linkedin.com/in/ashwanikumar2104/',
   xUrl: 'https://x.com/Ashwani_2104',
