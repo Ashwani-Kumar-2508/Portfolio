@@ -48,14 +48,6 @@ export interface CertificationItem {
   url: string;
 }
 
-export interface GuideStop {
-  id: string;
-  targetSelector: string;
-  projectId?: string;
-  label: string;
-  callout: string;
-}
-
 export const PROFILE = {
   name: 'Ashwani Kumar',
   role: 'Full-Stack & Android Developer',
@@ -335,81 +327,6 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: 'Verified',
     focus: 'Document modeling, indexing, and aggregation pipelines',
     url: 'https://drive.google.com/file/d/1v_QTtPcVk9K46KP7arv3xWwRVmgCTCHn/view?usp=sharing'
-  }
-];
-
-export const GUIDE_STOPS: GuideStop[] = [
-  {
-    id: 'home',
-    targetSelector: '#home',
-    label: 'Intro: Ashwani Kumar',
-    callout: 'I am AK-01, Ashwani\'s flight guide. Follow the line down from Intro to About Me, Expertise, Work, and Contact.'
-  },
-  {
-    id: 'about',
-    targetSelector: '#about',
-    label: 'About Me & LPU',
-    callout: 'Learn about my engineering projects, training at CSE Pathshala and experience as a ByteBash finalist.'
-  },
-  {
-    id: 'expertise',
-    targetSelector: '#expertise',
-    label: 'Technical Expertise',
-    callout: 'Explore web development, real-time collaboration, backend systems, AI tools, testing and Android.'
-  },
-  {
-    id: 'project-codearena',
-    targetSelector: '#project-codearena',
-    projectId: 'codearena',
-    label: '01 / CodeArena',
-    callout: 'Flagship build: real-time collaborative interview editor using Yjs CRDT, Socket.IO, WebRTC, and Docker execution sandboxes.'
-  },
-  {
-    id: 'project-skillpick',
-    targetSelector: '#project-skillpick',
-    projectId: 'skillpick',
-    label: '02 / Skillpick',
-    callout: 'Try my Skillpick playground to see how local search matches a coding task to relevant AI skills.'
-  },
-  {
-    id: 'project-local-market',
-    targetSelector: '#project-local-market',
-    projectId: 'local-market',
-    label: '03 / Local Shop Marketplace',
-    callout: 'Full-stack commerce app with geo-discovery, inventory/cart APIs, Firebase Auth, RBAC, and live Stripe checkout.'
-  },
-  {
-    id: 'project-opspulse',
-    targetSelector: '#project-opspulse',
-    projectId: 'opspulse',
-    label: '04 / OpsPulse Monitor',
-    callout: 'Live system telemetry dashboard streaming CPU, memory, and process lists over FastAPI WebSockets.'
-  },
-  {
-    id: 'project-flowguard',
-    targetSelector: '#project-flowguard',
-    projectId: 'flowguard',
-    label: '05 / FlowGuard',
-    callout: 'Water flow monitoring and automated stream changeover tracker built on React, Node.js, and MongoDB.'
-  },
-  {
-    id: 'project-unigather',
-    targetSelector: '#project-unigather',
-    projectId: 'unigather',
-    label: '06 / UniGather',
-    callout: 'Campus event discovery calendar built with PHP, MySQL PDO, Tailwind CSS, and JavaScript.'
-  },
-  {
-    id: 'credentials',
-    targetSelector: '#credentials',
-    label: 'Top 5 Credentials',
-    callout: 'Curated down to the 5 strongest credentials across full-stack web, cloud, networking, OS, and databases.'
-  },
-  {
-    id: 'contact',
-    targetSelector: '#contact',
-    label: 'Let\'s Work Together',
-    callout: 'Final stop. Send a message straight to Ashwani\'s inbox or copy his email in one click.'
   }
 ];
 

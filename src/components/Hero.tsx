@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
 
-interface HeroProps {
-  onStartTour: () => void;
-}
-
 function getISTTime(): string {
   try {
     return new Intl.DateTimeFormat('en-IN', {
@@ -18,7 +14,7 @@ function getISTTime(): string {
   }
 }
 
-export default function Hero({ onStartTour }: HeroProps) {
+export default function Hero() {
   const [localTime, setLocalTime] = useState<string>(() => getISTTime());
 
   useEffect(() => {
@@ -49,9 +45,6 @@ export default function Hero({ onStartTour }: HeroProps) {
 
           <div className="hero-ctas">
             <a href="#work" className="btn btn-primary">View projects ↓</a>
-            <button type="button" className="btn btn-outline" onClick={onStartTour}>
-              Guided tour
-            </button>
           </div>
 
           <div className="hero-socials">
@@ -82,7 +75,7 @@ export default function Hero({ onStartTour }: HeroProps) {
           </div>
         </div>
 
-        <img className="ai-avatar" src="/ai-avatar.svg" alt="" width="480" height="430" />
+        <img className="ai-avatar" src="/ai-avatar.png" alt="" width="440" height="440" />
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   CODEARENA_NODES,
@@ -19,44 +19,10 @@ const FILTER_OPTIONS: { value: FilterValue; label: string }[] = [
   { value: 'web', label: 'Web' }
 ];
 
-interface WorkSectionProps {
-  activeProjectId: string | null;
-  onSelectProject: (projectId: string) => void;
-  tourTrigger: number;
-}
-
-function RocketBeacon({ active }: { active: boolean }) {
-  if (!active) return null;
-  return (
-    <motion.span
-      layoutId="rocketBeacon"
-      className="rocket-beacon"
-      transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-    >
-      <svg width="15" height="15" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-        <path d="M24 5C18.5 11 16 18 16 26H32C32 18 29.5 11 24 5Z" fill="#091321" stroke="#091321" strokeWidth="2" />
-        <path d="M16 23L10 29L16 29V23Z" fill="#091321" />
-        <path d="M32 23L38 29L32 29V23Z" fill="#091321" />
-      </svg>
-      <span>AK-01 Here</span>
-    </motion.span>
-  );
-}
-
-export default function WorkSection({
-  activeProjectId,
-  onSelectProject,
-  tourTrigger
-}: WorkSectionProps) {
+export default function WorkSection() {
   const [filter, setFilter] = useState<FilterValue>('all');
   const [selectedNodeId, setSelectedNodeId] = useState<string>(CODEARENA_NODES[0].id);
   const [modalProject, setModalProject] = useState<ProjectItem | null>(null);
-
-  useEffect(() => {
-    if (tourTrigger > 0) {
-      setFilter('all');
-    }
-  }, [tourTrigger]);
 
   const showFlagship = filter === 'all' || filter === 'fullstack' || filter === 'systems';
   const visibleOthers = OTHER_PROJECTS.filter(
@@ -120,7 +86,7 @@ export default function WorkSection({
           {showFlagship && (
             <motion.article
               id="project-codearena"
-              className={`work-row-card ${activeProjectId === 'codearena' ? 'is-guided' : ''}`}
+              className="work-row-card"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 'some' }}
@@ -131,7 +97,6 @@ export default function WorkSection({
                   <span className="mono-label">
                     {CODEARENA_PROJECT.index} · {CODEARENA_PROJECT.date}
                   </span>
-                  <RocketBeacon active={activeProjectId === 'codearena'} />
                 </div>
                 <h3 className="work-row-title">{CODEARENA_PROJECT.title}</h3>
                 <p className="work-row-desc">{CODEARENA_PROJECT.description}</p>
@@ -156,13 +121,6 @@ export default function WorkSection({
                   >
                     GitHub Source
                   </a>
-                  <button
-                    type="button"
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => onSelectProject('codearena')}
-                  >
-                    Brief with AK-01
-                  </button>
                 </div>
               </div>
 
@@ -209,12 +167,11 @@ export default function WorkSection({
           )}
 
           {visibleOthers.map((project) => {
-            const guided = activeProjectId === project.id;
             return (
               <motion.article
                 key={project.id}
                 id={`project-${project.id}`}
-                className={`work-row-card ${guided ? 'is-guided' : ''}`}
+                className="work-row-card"
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
@@ -225,7 +182,6 @@ export default function WorkSection({
                     <span className="mono-label">
                       {project.index} · {project.date}
                     </span>
-                    <RocketBeacon active={guided} />
                   </div>
                   <h3 className="work-row-title">{project.title}</h3>
                   <p className="work-row-desc">{project.description}</p>
@@ -260,13 +216,6 @@ export default function WorkSection({
                     >
                       GitHub Source
                     </a>
-                    <button
-                      type="button"
-                      className="btn btn-ghost btn-sm"
-                      onClick={() => onSelectProject(project.id)}
-                    >
-                      Brief with AK-01
-                    </button>
                   </div>
                 </div>
 
