@@ -10,6 +10,15 @@ const NAV_ITEMS = [
   { href: '#contact', label: 'Contact' }
 ];
 
+function Brand() {
+  return (
+    <>
+      <img src="/ak.svg" width="36" height="36" alt="" />
+      {PROFILE.name}
+    </>
+  );
+}
+
 export default function Navbar() {
   const [activeId, setActiveId] = useState<string>('home');
   const [scrolled, setScrolled] = useState(false);
@@ -71,12 +80,7 @@ export default function Navbar() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="container nav-inner">
           <a className="brand-mark" href="#home">
-            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <circle cx="14" cy="14" r="11" stroke="#f1f6ff" strokeWidth="1.5" />
-              <circle cx="14" cy="14" r="6.5" stroke="#5eead4" strokeWidth="1.5" />
-              <circle cx="14" cy="14" r="2.2" fill="#f1f6ff" />
-            </svg>
-            <span>{PROFILE.brand}</span>
+            <Brand />
           </a>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -140,7 +144,7 @@ export default function Navbar() {
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="drawer-header">
-              <span className="brand-mark">{PROFILE.brand}</span>
+              <span className="brand-mark"><Brand /></span>
               <button
                 ref={closeBtnRef}
                 className="menu-toggle"

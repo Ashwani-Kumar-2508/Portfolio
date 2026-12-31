@@ -165,9 +165,9 @@ img {
   gap: 10px;
   text-decoration: none;
   color: var(--text-primary);
-  font-family: "Instrument Serif", Georgia, serif;
-  font-style: italic;
-  font-size: 1.55rem;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   min-height: 44px;
 }

@@ -58,7 +58,6 @@ export interface GuideStop {
 
 export const PROFILE = {
   name: 'Ashwani Kumar',
-  brand: 'ak.folio',
   role: 'Full-Stack & Android Developer',
   email: 'ashwanikumar821098@gmail.com',
   phone: '+91 8210985850',
