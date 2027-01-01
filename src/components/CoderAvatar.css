@@ -1,0 +1,103 @@
+.coder-avatar {
+  position: relative;
+  width: min(100%, 440px);
+  justify-self: center;
+  background: radial-gradient(ellipse closest-side, #1d49514d 0%, transparent 100%);
+}
+
+.coder-avatar > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y;
+  mask-image: linear-gradient(black 85%, transparent 95%);
+}
+
+.coder-toggle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border-control);
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+}
+
+.coder-toggle:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+/* Pointer tracking and the breathing cycle have separate transform layers. */
+.coder-look {
+  transform-origin: 181px 228px;
+  transform: translate(calc(var(--look-x, 0) * 8px), calc(var(--look-y, 0) * 6px))
+    rotate(calc(var(--look-x, 0) * 6deg));
+  transition: transform 320ms ease-out;
+}
+
+.coder-symbol {
+  transform: translate(calc(var(--look-x, 0) * 26px), calc(var(--look-y, 0) * 21px));
+  transition: transform 200ms ease-out;
+}
+
+.coder-nod {
+  transform-origin: 181px 235px;
+  animation: coder-nod 5s ease-in-out infinite;
+}
+
+.coder-jacket { animation: coder-breathe 5s ease-in-out infinite; }
+.coder-cord { animation: coder-sway 5s ease-in-out infinite; }
+.coder-cord-left { transform-origin: 155px 232px; }
+.coder-cord-right { transform-origin: 205px 232px; animation-delay: -1.2s; }
+.coder-glow { animation: coder-pulse 2.5s ease-in-out infinite alternate; }
+.coder-chevron-left { --spread: -4px; }
+.coder-chevron-right { --spread: 4px; }
+.coder-chevron-left, .coder-chevron-right { animation: coder-spread 5s ease-in-out infinite; }
+.coder-slash {
+  transform-origin: 182px 146px;
+  animation: coder-type 5s ease-in-out infinite;
+}
+
+.coder-avatar[data-paused="true"] > svg * {
+  animation-play-state: paused;
+  transition: none;
+}
+
+@keyframes coder-nod {
+  0%, 100% { transform: translateY(0); }
+  46% { transform: translateY(-6px) rotate(-1.5deg); }
+  78% { transform: translateY(1px) rotate(.75deg); }
+}
+
+@keyframes coder-breathe {
+  46% { transform: translateY(-3px); }
+}
+
+@keyframes coder-sway {
+  0%, 100% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes coder-pulse {
+  from { opacity: .22; }
+  to { opacity: .95; }
+}
+
+@keyframes coder-spread {
+  0%, 20%, 52%, 100% { transform: translateX(0); }
+  33%, 38% { transform: translateX(var(--spread)); }
+}
+
+@keyframes coder-type {
+  0%, 20%, 46%, 100% { transform: scaleY(1); }
+  33% { transform: scaleY(.15); }
+}
+
+@media (max-width: 600px) {
+  .coder-avatar { max-width: 300px; }
+}
